@@ -1,0 +1,19 @@
+{
+  "name": "homefinder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "api": "json-server --watch db.json --port 3001"
+  },
+  "dependencies": {
+    "@nuxtjs/google-fonts": "^3.2.0",
+    "@pinia/nuxt": "^0.5.1",
+    "json-server": "^0.17.4",
+    "nuxt": "^3.12.4",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.31",
+    "vue-router": "^4.4.0"
+  }
+}

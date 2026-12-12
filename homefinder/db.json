@@ -1,0 +1,488 @@
+{
+  "listings": [
+    {
+      "id": "p-1002",
+      "title": "Modern two-bedroom condo",
+      "type": "Condo",
+      "location": "Ampayon, Butuan City",
+      "mode": "rent",
+      "price": 18000,
+      "status": "available",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 68,
+      "description": "Move-in-ready condo with an efficient floor plan, bright windows, and secure building access. Ideal for a small household or professionals.",
+      "images": [
+        {
+          "color": "blue",
+          "primary": true
+        },
+        {
+          "color": "indigo"
+        },
+        {
+          "color": "teal"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1003",
+      "title": "Corner lot in a quiet neighborhood",
+      "type": "Lot",
+      "location": "Poblacion, Cabadbaran City",
+      "mode": "sale",
+      "price": 1250000,
+      "status": "available",
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "area": 240,
+      "description": "A level corner lot on a calm residential street, with convenient access to the town center. A great option for a future home or investment.",
+      "images": [
+        {
+          "color": "olive",
+          "primary": true
+        },
+        {
+          "color": "bronze"
+        },
+        {
+          "color": "green"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1004",
+      "title": "Sunny apartment close to the market",
+      "type": "Apartment",
+      "location": "San Francisco, Agusan del Sur",
+      "mode": "rent",
+      "price": 9500,
+      "status": "available",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "area": 42,
+      "description": "A neat upstairs apartment with a private balcony and plenty of natural light, conveniently located near local shops and transport.",
+      "images": [
+        {
+          "color": "rose",
+          "primary": true
+        },
+        {
+          "color": "bronze"
+        },
+        {
+          "color": "indigo"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1005",
+      "title": "Spacious home with a garden",
+      "type": "House",
+      "location": "Libertad, Butuan City",
+      "mode": "sale",
+      "price": 5200000,
+      "status": "reserved",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "area": 176,
+      "description": "A spacious home with a private garden, flexible family spaces, and room to entertain. Located in an established neighborhood.",
+      "images": [
+        {
+          "color": "indigo",
+          "primary": true
+        },
+        {
+          "color": "teal"
+        },
+        {
+          "color": "olive"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1006",
+      "title": "Compact studio near downtown",
+      "type": "Condo",
+      "location": "Poblacion, Surigao City",
+      "mode": "rent",
+      "price": 12000,
+      "status": "available",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "area": 35,
+      "description": "A low-maintenance studio with a practical layout and easy access to downtown amenities, dining, and transport.",
+      "images": [
+        {
+          "color": "bronze",
+          "primary": true
+        },
+        {
+          "color": "rose"
+        },
+        {
+          "color": "blue"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1007",
+      "title": "Build-ready residential lot",
+      "type": "Lot",
+      "location": "Ampayon, Butuan City",
+      "mode": "sale",
+      "price": 980000,
+      "status": "available",
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "area": 180,
+      "description": "Build-ready residential parcel in a growing area of Butuan. Utilities and main-road access are close by.",
+      "images": [
+        {
+          "color": "green",
+          "primary": true
+        },
+        {
+          "color": "olive"
+        },
+        {
+          "color": "teal"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1008",
+      "title": "Three-bedroom home in a gated community",
+      "type": "House",
+      "location": "Poblacion, Cabadbaran City",
+      "mode": "rent",
+      "price": 22000,
+      "status": "available",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 126,
+      "description": "Comfortable three-bedroom home with covered parking and a bright open-plan living area in a peaceful community.",
+      "images": [
+        {
+          "color": "teal",
+          "primary": true
+        },
+        {
+          "color": "rose"
+        },
+        {
+          "color": "indigo"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1009",
+      "title": "Family apartment with covered parking",
+      "type": "Apartment",
+      "location": "San Francisco, Agusan del Sur",
+      "mode": "rent",
+      "price": 14500,
+      "status": "available",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 74,
+      "description": "A well-maintained two-bedroom apartment with covered parking, a separate dining area, and a convenient central location.",
+      "images": [
+        {
+          "color": "blue",
+          "primary": true
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "bronze"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1010",
+      "title": "Riverside home with wide veranda",
+      "type": "House",
+      "location": "Libertad, Butuan City",
+      "mode": "sale",
+      "price": 2950000,
+      "status": "sold",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 104,
+      "description": "A character-filled home with a wide veranda and airy interiors, situated close to community services and transport.",
+      "images": [
+        {
+          "color": "rose",
+          "primary": true
+        },
+        {
+          "color": "olive"
+        },
+        {
+          "color": "blue"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1011",
+      "title": "Affordable starter home",
+      "type": "House",
+      "location": "Ampayon, Butuan City",
+      "mode": "sale",
+      "price": 2150000,
+      "status": "available",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 76,
+      "description": "An affordable starter home with a practical layout and room to grow, set in a convenient residential location.",
+      "images": [
+        {
+          "color": "olive",
+          "primary": true
+        },
+        {
+          "color": "indigo"
+        },
+        {
+          "color": "bronze"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "id": "p-1012",
+      "title": "Large lot near the town center",
+      "type": "Lot",
+      "location": "Poblacion, Surigao City",
+      "mode": "sale",
+      "price": 1780000,
+      "status": "available",
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "area": 320,
+      "description": "A generously sized parcel near the town center, suitable for a private residence or a small mixed-use project.",
+      "images": [
+        {
+          "color": "indigo",
+          "primary": true
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "rose"
+        }
+      ],
+      "agentId": "u-agent"
+    },
+    {
+      "title": "dean homes",
+      "type": "House",
+      "location": "Libertad, Butuan City",
+      "mode": "sale",
+      "price": 200000,
+      "area": 100,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "id": "p-1797060010372",
+      "status": "available",
+      "description": "",
+      "images": [
+        {
+          "color": "teal",
+          "primary": true
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "olive"
+        }
+      ],
+      "agentId": "u-agent"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-client",
+      "name": "Mia Santos",
+      "email": "client@homefinder.test",
+      "phone": "0917 555 0101",
+      "password": "Client123",
+      "role": "client",
+      "status": "approved"
+    },
+    {
+      "id": "u-agent",
+      "name": "Paolo Reyes",
+      "email": "agent@homefinder.test",
+      "phone": "0928 555 0142",
+      "password": "Agent1234",
+      "role": "agent",
+      "status": "approved",
+      "licenseNumber": "REB-12345",
+      "agency": "Caraga Home Partners"
+    },
+    {
+      "id": "u-admin",
+      "name": "Alex Dizon",
+      "email": "admin@homefinder.test",
+      "phone": "0918 555 0183",
+      "password": "Admin1234",
+      "role": "admin",
+      "status": "approved"
+    },
+    {
+      "name": "Dean Mark Ochavillo",
+      "email": "deanmark.ochavillo@gmail.com",
+      "phone": "0938 316 3854",
+      "password": "deanmark123",
+      "role": "client",
+      "licenseNumber": "",
+      "agency": "dean",
+      "status": "approved",
+      "id": "xaXJICl"
+    }
+  ],
+  "saved": [
+    {
+      "id": "save-2",
+      "userId": "u-client",
+      "listingId": "p-1003"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-2",
+      "clientId": "u-client",
+      "agentId": "u-agent",
+      "listingId": "p-1002",
+      "status": "replied",
+      "messages": [
+        {
+          "id": "msg-3",
+          "senderId": "u-client",
+          "text": "Could you share more details about the lease terms?",
+          "createdAt": "2026-12-10T14:00:00+08:00"
+        },
+        {
+          "id": "msg-1797060937287",
+          "senderId": "u-client",
+          "text": "mao ba?",
+          "createdAt": "2026-12-12T07:35:37.287Z"
+        },
+        {
+          "id": "msg-1797060982640",
+          "senderId": "u-agent",
+          "text": "aurkayyy",
+          "createdAt": "2026-12-12T07:36:22.640Z"
+        }
+      ]
+    },
+    {
+      "id": "inq-1797064147640",
+      "clientId": "xaXJICl",
+      "agentId": "u-agent",
+      "listingId": "p-1002",
+      "status": "replied",
+      "messages": [
+        {
+          "id": "msg-1797064147640",
+          "senderId": "xaXJICl",
+          "text": "can i avail this property?",
+          "createdAt": "2026-12-12T08:29:07.640Z"
+        },
+        {
+          "id": "msg-1797064276186",
+          "senderId": "u-agent",
+          "text": "oh yass",
+          "createdAt": "2026-12-12T08:31:16.186Z"
+        }
+      ]
+    }
+  ],
+  "viewings": [
+    {
+      "id": "view-2",
+      "listingId": "p-1002",
+      "clientId": "u-client",
+      "agentId": "u-agent",
+      "dateTime": "2026-12-18T10:30:00+08:00",
+      "status": "approved"
+    },
+    {
+      "id": "view-3",
+      "listingId": "p-1003",
+      "clientId": "u-client",
+      "agentId": "u-agent",
+      "dateTime": "2026-12-05T13:00:00+08:00",
+      "status": "declined"
+    },
+    {
+      "id": "view-1797064138334",
+      "listingId": "p-1002",
+      "clientId": "xaXJICl",
+      "agentId": "u-agent",
+      "dateTime": "2026-12-15T05:00:00.000Z",
+      "status": "approved"
+    }
+  ],
+  "lookups": [
+    {
+      "id": "type-house",
+      "kind": "type",
+      "name": "House"
+    },
+    {
+      "id": "type-condo",
+      "kind": "type",
+      "name": "Condo"
+    },
+    {
+      "id": "type-lot",
+      "kind": "type",
+      "name": "Lot"
+    },
+    {
+      "id": "type-apartment",
+      "kind": "type",
+      "name": "Apartment"
+    },
+    {
+      "id": "loc-libertad",
+      "kind": "location",
+      "name": "Libertad, Butuan City"
+    },
+    {
+      "id": "loc-ampayon",
+      "kind": "location",
+      "name": "Ampayon, Butuan City"
+    },
+    {
+      "id": "loc-cabadbaran",
+      "kind": "location",
+      "name": "Poblacion, Cabadbaran City"
+    },
+    {
+      "id": "loc-san-francisco",
+      "kind": "location",
+      "name": "San Francisco, Agusan del Sur"
+    },
+    {
+      "id": "loc-surigao",
+      "kind": "location",
+      "name": "Poblacion, Surigao City"
+    }
+  ]
+}
