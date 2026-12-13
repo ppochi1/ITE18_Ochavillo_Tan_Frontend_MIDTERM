@@ -47,8 +47,8 @@ const submit = async () => {
       <p class="auth-footer">New to PrimaNest? <NuxtLink to="/register">Create an account</NuxtLink></p>
       <details class="demo-hint">
         <summary>Demo accounts</summary>
-        <p>Client: client@homefinder.test · Client123</p>
-        <p>Admin: admin@homefinder.test · Admin1234</p>
+        <p>Client: client.demo@example.com · ClientDemo123!</p>
+        <p>Admin: admin.demo@example.com · AdminDemo123!</p>
       </details>
     </AuthCard>
   </div>
