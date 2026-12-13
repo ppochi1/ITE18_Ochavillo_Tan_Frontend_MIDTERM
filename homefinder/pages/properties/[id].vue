@@ -1,5 +1,4 @@
 <script setup>
-definePageMeta({ middleware: 'role', allowedRoles: ['client'] })
 const route = useRoute()
 const auth = useAuthStore()
 const saved = useSavedStore()
@@ -10,7 +9,7 @@ const loading = ref(true)
 const error = ref('')
 const notice = ref('')
 
-useHead({ title: 'Property details | HomeFinder' })
+useHead({ title: 'Property details | PrimaNest' })
 onMounted(async () => {
   auth.init()
   saved.init()

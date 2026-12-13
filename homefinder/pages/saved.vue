@@ -6,7 +6,7 @@ const listings = ref([])
 const savedListings = computed(() => listings.value.filter(item => saved.ids.includes(String(item.id))))
 const loading = ref(true)
 const error = ref('')
-useHead({ title: 'Saved properties | HomeFinder' })
+useHead({ title: 'Saved properties | PrimaNest' })
 onMounted(async () => {
   useAuthStore().init()
   saved.init()

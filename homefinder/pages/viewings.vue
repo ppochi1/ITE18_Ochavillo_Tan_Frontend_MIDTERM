@@ -1,12 +1,12 @@
 <script setup>
-definePageMeta({ middleware: 'role', allowedRoles: ['client'] })
+definePageMeta({ middleware: 'role', allowedRoles: ['client', 'admin'] })
 const auth = useAuthStore()
 const { request } = useHomeFinderApi()
 const viewings = ref([])
 const loading = ref(true)
 const error = ref('')
 const notice = ref('')
-useHead({ title: 'My viewings | HomeFinder' })
+useHead({ title: 'Viewings | PrimaNest' })
 onMounted(async () => {
   auth.init()
   await loadViewings()
@@ -14,7 +14,7 @@ onMounted(async () => {
 async function loadViewings() {
   try {
     const [items, properties] = await Promise.all([
-      request('/viewings', { query: { clientId: auth.user.id } }),
+      request('/viewings', { query: auth.role === 'admin' ? {} : { clientId: auth.user.id } }),
       request('/listings')
     ])
     viewings.value = items.map(item => ({ ...item, property: properties.find(property => String(property.id) === String(item.listingId)) }))
@@ -32,6 +32,15 @@ const cancelViewing = async viewing => {
   } catch (reason) {
     error.value = reason?.data?.message || 'This viewing could not be cancelled.'
   }
+  const decideViewing = async (viewing, status) => {
+    try {
+      await request(`/viewings/${encodeURIComponent(viewing.id)}`, { method: 'PATCH', body: { status } })
+      viewing.status = status
+      notice.value = `Viewing request ${status}.`
+    } catch (reason) {
+      error.value = reason?.data?.message || 'The viewing request could not be updated.'
+    }
+  }
 }
 const formatDate = value => new Date(value).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })
 </script>
@@ -40,13 +49,19 @@ const formatDate = value => new Date(value).toLocaleString('en-PH', { dateStyle:
   <div>
     <AppHeader />
     <main class="page-shell content-page">
-      <header class="page-heading"><div><p class="eyebrow">Your scheduled visits</p><h1 class="page-title">My viewings</h1></div></header>
+      <header class="page-heading"><div><p class="eyebrow">Scheduled visits</p><h1 class="page-title">{{ auth.role === 'admin' ? 'Viewing requests' : 'My viewings' }}</h1></div></header>
       <p v-if="error" class="notice notice--error" role="alert">{{ error }}</p>
       <p v-if="notice" class="notice" role="status">{{ notice }}</p>
       <p v-if="loading" class="notice" role="status">Loading your viewings…</p>
       <div v-else-if="viewings.length" class="rows">
         <ListRow v-for="viewing in viewings" :key="viewing.id" :title="viewing.property?.title || 'Property viewing'" :subtitle="viewing.property?.location || ''" :details="formatDate(viewing.dateTime)" :status="viewing.status">
-          <template #actions><Btn v-if="viewing.status === 'pending' || viewing.status === 'approved'" variant="secondary" @click="cancelViewing(viewing)">Cancel viewing</Btn></template>
+          <template #actions>
+            <template v-if="auth.role === 'admin'">
+              <Btn v-if="viewing.status === 'pending'" @click="decideViewing(viewing, 'approved')">Approve</Btn>
+              <Btn v-if="viewing.status === 'pending'" variant="secondary" @click="decideViewing(viewing, 'declined')">Decline</Btn>
+            </template>
+            <Btn v-else-if="viewing.status === 'pending' || viewing.status === 'approved'" variant="secondary" @click="cancelViewing(viewing)">Cancel viewing</Btn>
+          </template>
         </ListRow>
       </div>
       <p v-else-if="!error" class="notice">You have no viewing requests yet.</p>

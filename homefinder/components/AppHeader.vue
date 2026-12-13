@@ -5,9 +5,8 @@ const menuOpen = ref(false)
 const route = useRoute()
 const links = computed(() => {
   const common = [{ label: 'Browse', to: '/' }]
-  if (auth.role === 'client') return [...common, { label: 'Saved', to: '/saved', count: saved.ids.length }, { label: 'Inquiries', to: '/inquiries' }, { label: 'Viewings', to: '/viewings' }]
-  if (auth.role === 'agent') return [...common, { label: 'My listings', to: '/agent/listings' }, { label: 'Inquiries', to: '/inquiries' }, { label: 'Viewing requests', to: '/agent/viewing-requests' }]
-  if (auth.role === 'admin') return [...common, { label: 'Agent applications', to: '/admin' }, { label: 'Listings & lookups', to: '/admin' }]
+  if (auth.role === 'client') return [...common, { label: 'Saved', to: '/saved', count: saved.ids.length }, { label: 'Inquiries', to: '/inquiries' }, { label: 'Viewings', to: '/viewings' }, { label: 'Preferences', to: '/preferences' }, { label: 'Transactions', to: '/transactions' }]
+  if (auth.role === 'admin') return [...common, { label: 'Listings', to: '/admin/listings' }, { label: 'Inquiries', to: '/inquiries' }, { label: 'Viewings', to: '/viewings' }, { label: 'Preferences', to: '/preferences' }, { label: 'Transactions', to: '/transactions' }, { label: 'Users', to: '/admin/users' }, { label: 'Lookups', to: '/admin/lookups' }]
   return common
 })
 const closeMenu = () => { menuOpen.value = false }
@@ -20,8 +19,8 @@ onMounted(() => {
 <template>
   <header class="app-header">
     <div class="app-header__inner">
-      <NuxtLink class="brand" to="/" aria-label="HomeFinder home" @click="closeMenu">
-        <span>Home</span><span class="brand__accent">Finder</span>
+      <NuxtLink class="brand" to="/" aria-label="PrimaNest home" @click="closeMenu">
+        <span>Prima</span><span class="brand__accent">Nest</span>
       </NuxtLink>
       <button
         class="menu-toggle"
@@ -45,7 +44,7 @@ onMounted(() => {
           {{ link.label }}<span v-if="link.count" class="nav__count">{{ link.count }}</span>
         </NuxtLink>
         <template v-if="auth.user">
-          <span class="user-chip">{{ auth.user.name }}<span class="user-chip__role">{{ auth.role }}</span></span>
+          <NuxtLink class="user-chip" to="/profile">{{ auth.user.name }}<span class="user-chip__role">{{ auth.role }}</span></NuxtLink>
           <button class="nav__signout" type="button" @click="auth.logout()">Sign out</button>
         </template>
         <NuxtLink v-else class="nav__signin" to="/sign-in" @click="closeMenu">Sign in</NuxtLink>
@@ -65,7 +64,7 @@ onMounted(() => {
 .nav__link--active { color: var(--ink); background: #fff; }
 .nav__link--active:hover { color: var(--ink); background: #fff; }
 .nav__count { min-width: 18px; padding: 1px 5px; color: var(--ink); background: #fff; border-radius: 999px; text-align: center; font-size: 11px; }
-.user-chip { display: flex; align-items: center; gap: 7px; padding: 6px 10px; color: #fff; background: var(--header-support); border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.user-chip { display: flex; align-items: center; gap: 7px; padding: 6px 10px; color: #fff; background: var(--header-support); border-radius: 999px; font-size: 12px; white-space: nowrap; text-decoration:none; }
 .user-chip__role { color: var(--header-muted); text-transform: capitalize; }
 .nav__signout { min-height: 38px; padding: 8px 10px; color: var(--header-muted); background: transparent; border: 0; font-size: 13px; }
 .menu-toggle { display: none; min-width: 44px; min-height: 44px; color: white; background: transparent; border: 0; font-size: 22px; }

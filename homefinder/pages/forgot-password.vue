@@ -5,7 +5,7 @@ const emailError = ref('')
 const formError = ref('')
 const notice = ref('')
 const submitting = ref(false)
-useHead({ title: 'Reset your password | HomeFinder' })
+useHead({ title: 'Reset your password | PrimaNest' })
 const submit = async () => {
   emailError.value = !email.value.trim() ? 'Email is required.' : !isValidEmail(email.value) ? 'Enter a valid email address.' : ''
   formError.value = ''

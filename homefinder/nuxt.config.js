@@ -15,9 +15,9 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'HomeFinder | Caraga homes and properties',
+      title: 'PrimaNest | Camella Prima Homes Ampayon',
       meta: [
-        { name: 'description', content: 'Find a home in Caraga and beyond with HomeFinder.' }
+        { name: 'description', content: 'Find homes, lots and rentals at Camella Prima Homes Ampayon with PrimaNest.' }
       ]
     }
   }

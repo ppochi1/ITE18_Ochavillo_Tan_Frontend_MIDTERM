@@ -8,33 +8,33 @@ export const useAuthStore = defineStore('auth', {
     init() {
       if (this.initialized || !import.meta.client) return
       try {
-        const savedSession = sessionStorage.getItem('homefinder-session')
+        const savedSession = sessionStorage.getItem('primanest-session')
         if (savedSession) {
           const session = JSON.parse(savedSession)
-          if (session?.user && ['client', 'agent', 'admin'].includes(session.role)) {
+          if (session?.user && ['client', 'admin'].includes(session.role)) {
             this.user = session.user
             this.role = session.role
           }
         }
       } catch {
-        sessionStorage.removeItem('homefinder-session')
+        sessionStorage.removeItem('primanest-session')
       }
       this.initialized = true
     },
     persist() {
       if (!import.meta.client) return
       if (this.user) {
-        sessionStorage.setItem('homefinder-session', JSON.stringify({ user: this.user, role: this.role }))
+        sessionStorage.setItem('primanest-session', JSON.stringify({ user: this.user, role: this.role }))
       } else {
-        sessionStorage.removeItem('homefinder-session')
+        sessionStorage.removeItem('primanest-session')
       }
     },
     async login(email, password) {
       const { request } = useHomeFinderApi()
       const users = await request('/users', { query: { email, password } })
       const user = users[0]
-      if (!user || !['client', 'admin'].includes(user.role) && !(user.role === 'agent' && user.status === 'approved')) {
-        throw new Error('Email or password is incorrect, or this agent account is awaiting approval.')
+      if (!user || !['client', 'admin'].includes(user.role)) {
+        throw new Error('Email or password is incorrect.')
       }
       const { password: _password, ...safeUser } = user
       this.user = safeUser
@@ -51,12 +51,11 @@ export const useAuthStore = defineStore('auth', {
         method: 'POST',
         body: {
           ...values,
-          status: values.role === 'agent' ? 'pending' : 'approved',
-          ...(values.role === 'agent' ? { licenseNumber: values.licenseNumber, agency: values.agency } : {})
+          status: 'approved'
         }
       })
       const { password: _password, ...safeUser } = user
-      if (safeUser.role !== 'agent') {
+      if (safeUser.role === 'client') {
         this.user = safeUser
         this.role = safeUser.role
         this.initialized = true

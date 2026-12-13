@@ -6,7 +6,7 @@ const filters = computed({
 })
 const locations = ['Libertad, Butuan City', 'Ampayon, Butuan City', 'Poblacion, Cabadbaran City', 'San Francisco, Agusan del Sur', 'Poblacion, Surigao City']
 
-useHead({ title: 'Find a home in Caraga | HomeFinder' })
+useHead({ title: 'Find a home at Camella Prima Homes Ampayon | PrimaNest' })
 onMounted(async () => {
   useAuthStore().init()
   useSavedStore().init()
@@ -47,9 +47,9 @@ const changePage = async page => {
     <main class="page-shell browse-page">
       <section class="browse-hero">
         <div>
-          <p class="eyebrow">Homes, lots and rentals across the region</p>
-          <h1 class="page-title">Find a home in Caraga and beyond</h1>
-          <p class="browse-hero__subtitle">Explore trusted listings for your next chapter.</p>
+          <p class="eyebrow">Camella Prima Homes Ampayon</p>
+          <h1 class="page-title">Find a home at Camella Prima Homes Ampayon</h1>
+          <p class="browse-hero__subtitle">Explore homes, lots and rentals in Ampayon, Butuan City.</p>
         </div>
         <div class="hero-graphic" aria-hidden="true"><span></span><i></i></div>
       </section>

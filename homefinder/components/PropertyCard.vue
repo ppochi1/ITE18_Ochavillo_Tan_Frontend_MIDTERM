@@ -3,12 +3,14 @@ const props = defineProps({ listing: { type: Object, required: true } })
 const saved = useSavedStore()
 const auth = useAuthStore()
 const formatPrice = value => new Intl.NumberFormat('en-PH').format(Number(value) || 0)
-const imageColor = computed(() => props.listing.images?.find(image => image.primary)?.color || props.listing.images?.[0]?.color || 'teal')
+const primaryImage = computed(() => props.listing.images?.find(image => image.primary) || props.listing.images?.[0])
+const imageColor = computed(() => primaryImage.value?.color || 'teal')
 </script>
 
 <template>
   <article class="property-card">
-    <div class="property-card__visual" :class="`swatch--${imageColor}`" role="img" :aria-label="`${listing.type} property illustration`">
+    <div class="property-card__visual" :class="`swatch--${imageColor}`">
+      <img v-if="primaryImage?.src" class="property-card__photo" :src="primaryImage.src" :alt="`${listing.title} property`">
       <span class="property-card__mode">{{ listing.mode === 'rent' ? 'For rent' : 'For sale' }}</span>
       <StatusPill :status="listing.status" />
       <button
@@ -20,7 +22,7 @@ const imageColor = computed(() => props.listing.images?.find(image => image.prim
         @click="saved.toggleSaved(listing.id)"
       >{{ saved.isSaved(listing.id) ? '♥' : '♡' }}</button>
       <NuxtLink class="property-card__image-link" :to="`/properties/${listing.id}`" :aria-label="`View ${listing.title}`" />
-      <span class="visual-mark" aria-hidden="true"><span></span><i></i></span>
+      <span v-if="!primaryImage?.src" class="visual-mark" role="img" :aria-label="`${listing.type} property illustration`"><span></span><i></i></span>
     </div>
     <div class="property-card__body">
       <p class="property-card__price">₱{{ formatPrice(listing.price) }}<span v-if="listing.mode === 'rent'">/month</span></p>
@@ -37,6 +39,7 @@ const imageColor = computed(() => props.listing.images?.find(image => image.prim
 <style scoped>
 .property-card { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
 .property-card__visual { position: relative; display: flex; height: 208px; align-items: flex-start; justify-content: space-between; padding: 12px; overflow: hidden; }
+.property-card__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #f3f5f4; }
 .property-card__mode { position: relative; z-index: 2; padding: 5px 9px; color: var(--ink); background: rgba(255,255,255,.92); border-radius: 999px; font-size: 12px; font-weight: 600; }
 .property-card__visual :deep(.status-pill) { position: relative; z-index: 2; margin-left: auto; margin-right: 36px; }
 .property-card__save { position: absolute; z-index: 3; top: 10px; right: 10px; width: 38px; height: 38px; color: var(--ink); background: #fff; border: 1px solid rgba(16,39,43,.12); border-radius: 50%; font-size: 22px; line-height: 1; }

@@ -1,7 +1,7 @@
 <script setup>
 const props = defineProps({
   listing: { type: Object, required: true },
-  agent: { type: Object, default: () => ({ name: 'HomeFinder agent' }) },
+  agent: { type: Object, default: () => ({ name: 'PrimaNest admin' }) },
   saved: { type: Boolean, default: false }
 })
 const emit = defineEmits(['save', 'inquiry', 'viewing'])
@@ -37,7 +37,7 @@ const requestViewing = () => {
 </script>
 
 <template>
-  <aside class="booking-panel" aria-label="Property details and contact agent">
+  <aside class="booking-panel" aria-label="Property details and contact admin">
     <p class="booking-panel__price">₱{{ formatPrice(listing.price) }}<span v-if="listing.mode === 'rent'"> / month</span></p>
     <div class="booking-panel__facts">
       <span v-if="listing.type !== 'Lot'">{{ listing.bedrooms }} beds</span>
@@ -51,7 +51,7 @@ const requestViewing = () => {
     </div>
     <Btn v-if="auth.role === 'client'" class="booking-panel__save" variant="secondary" :aria-pressed="saved" @click="emit('save')">{{ saved ? 'Saved property · Remove' : 'Save this property' }}</Btn>
     <form class="booking-panel__form" @submit.prevent="sendInquiry">
-      <Field id="agent-message" v-model="inquiry" label="Ask the agent" type="textarea" placeholder="Ask a question about this property" :error="messageError" />
+      <Field id="agent-message" v-model="inquiry" label="Ask the admin" type="textarea" placeholder="Ask a question about this property" :error="messageError" />
       <Btn type="submit">Send inquiry</Btn>
     </form>
     <form class="booking-panel__form booking-panel__form--viewing" @submit.prevent="requestViewing">

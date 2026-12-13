@@ -7,16 +7,16 @@ export const useSavedStore = defineStore('saved', {
     init() {
       if (this.initialized || !import.meta.client) return
       try {
-        const stored = JSON.parse(localStorage.getItem('homefinder-saved') || '[]')
+        const stored = JSON.parse(localStorage.getItem('primanest-saved') || '[]')
         this.ids = Array.isArray(stored) ? stored.map(String) : []
       } catch {
-        localStorage.removeItem('homefinder-saved')
+        localStorage.removeItem('primanest-saved')
         this.ids = []
       }
       this.initialized = true
     },
     persist() {
-      if (import.meta.client) localStorage.setItem('homefinder-saved', JSON.stringify(this.ids))
+      if (import.meta.client) localStorage.setItem('primanest-saved', JSON.stringify(this.ids))
     },
     isSaved(id) {
       this.init()

@@ -6,7 +6,7 @@ const form = reactive({ email: '', password: '' })
 const errors = reactive({ email: '', password: '' })
 const formError = ref('')
 const submitting = ref(false)
-useHead({ title: 'Sign in | HomeFinder' })
+useHead({ title: 'Sign in | PrimaNest' })
 onMounted(() => auth.init())
 const validate = () => {
   errors.email = !form.email.trim() ? 'Email is required.' : !isValidEmail(form.email) ? 'Enter a valid email address.' : ''
@@ -33,7 +33,7 @@ const submit = async () => {
     <AppHeader />
     <AuthCard>
       <h1 class="auth-title">Welcome back</h1>
-      <p class="auth-subtitle">Sign in to continue to HomeFinder.</p>
+      <p class="auth-subtitle">Sign in to continue to PrimaNest.</p>
       <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
       <form class="auth-form" @submit.prevent="submit">
         <Field id="signin-email" v-model="form.email" label="Email address" type="email" autocomplete="email" required :error="errors.email" />
@@ -41,11 +41,10 @@ const submit = async () => {
         <NuxtLink class="forgot-link" to="/forgot-password">Forgot password?</NuxtLink>
         <Btn type="submit" :disabled="submitting">{{ submitting ? 'Signing in…' : 'Sign in' }}</Btn>
       </form>
-      <p class="auth-footer">New to HomeFinder? <NuxtLink to="/register">Create an account</NuxtLink></p>
+      <p class="auth-footer">New to PrimaNest? <NuxtLink to="/register">Create an account</NuxtLink></p>
       <details class="demo-hint">
         <summary>Demo accounts</summary>
         <p>Client: client@homefinder.test · Client123</p>
-        <p>Agent: agent@homefinder.test · Agent1234</p>
         <p>Admin: admin@homefinder.test · Admin1234</p>
       </details>
     </AuthCard>

@@ -14,6 +14,7 @@
       "description": "Move-in-ready condo with an efficient floor plan, bright windows, and secure building access. Ideal for a small household or professionals.",
       "images": [
         {
+          "src": "/images/camilla%2002.jpg",
           "color": "blue",
           "primary": true
         },
@@ -40,6 +41,7 @@
       "description": "A level corner lot on a calm residential street, with convenient access to the town center. A great option for a future home or investment.",
       "images": [
         {
+          "src": "/images/camilla%2003.jpg",
           "color": "olive",
           "primary": true
         },
@@ -66,6 +68,7 @@
       "description": "A neat upstairs apartment with a private balcony and plenty of natural light, conveniently located near local shops and transport.",
       "images": [
         {
+          "src": "/images/camilla%2004.jpg",
           "color": "rose",
           "primary": true
         },
@@ -92,6 +95,7 @@
       "description": "A spacious home with a private garden, flexible family spaces, and room to entertain. Located in an established neighborhood.",
       "images": [
         {
+          "src": "/images/camilla%2005.jpg",
           "color": "indigo",
           "primary": true
         },
@@ -118,6 +122,7 @@
       "description": "A low-maintenance studio with a practical layout and easy access to downtown amenities, dining, and transport.",
       "images": [
         {
+          "src": "/images/camilla%2006.jpg",
           "color": "bronze",
           "primary": true
         },
@@ -144,6 +149,7 @@
       "description": "Build-ready residential parcel in a growing area of Butuan. Utilities and main-road access are close by.",
       "images": [
         {
+          "src": "/images/camilla%2007.jpg",
           "color": "green",
           "primary": true
         },
@@ -170,6 +176,7 @@
       "description": "Comfortable three-bedroom home with covered parking and a bright open-plan living area in a peaceful community.",
       "images": [
         {
+          "src": "/images/camilla%2008.webp",
           "color": "teal",
           "primary": true
         },
@@ -196,6 +203,7 @@
       "description": "A well-maintained two-bedroom apartment with covered parking, a separate dining area, and a convenient central location.",
       "images": [
         {
+          "src": "/images/camilla%2009.webp",
           "color": "blue",
           "primary": true
         },
@@ -222,6 +230,7 @@
       "description": "A character-filled home with a wide veranda and airy interiors, situated close to community services and transport.",
       "images": [
         {
+          "src": "/images/camilla%2010.jpg",
           "color": "rose",
           "primary": true
         },
@@ -248,6 +257,7 @@
       "description": "An affordable starter home with a practical layout and room to grow, set in a convenient residential location.",
       "images": [
         {
+          "src": "/images/camilla%2011.jpg",
           "color": "olive",
           "primary": true
         },
@@ -274,6 +284,7 @@
       "description": "A generously sized parcel near the town center, suitable for a private residence or a small mixed-use project.",
       "images": [
         {
+          "src": "/images/camilla%20corner%20lot.jpg",
           "color": "indigo",
           "primary": true
         },
@@ -300,6 +311,7 @@
       "description": "",
       "images": [
         {
+          "src": "/images/camilla%2012.jpg",
           "color": "teal",
           "primary": true
         },
@@ -387,6 +399,12 @@
           "senderId": "u-agent",
           "text": "aurkayyy",
           "createdAt": "2026-12-12T07:36:22.640Z"
+        },
+        {
+          "id": "msg-1797134298880",
+          "senderId": "u-client",
+          "text": "yess",
+          "createdAt": "2026-12-13T03:58:18.880Z"
         }
       ]
     },
@@ -436,6 +454,57 @@
       "agentId": "u-agent",
       "dateTime": "2026-12-15T05:00:00.000Z",
       "status": "approved"
+    }
+  ],
+  "preferences": [
+    {
+      "id": "pref-1",
+      "clientId": "u-client",
+      "mode": "sale",
+      "minPrice": 1500000,
+      "maxPrice": 4500000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 120,
+      "types": [
+        "House",
+        "Townhouse"
+      ],
+      "locations": [
+        "Ampayon, Butuan City"
+      ],
+      "notes": "Prefer a quiet block near the main road.",
+      "status": "active",
+      "adminId": "u-admin"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-1",
+      "preferenceId": "pref-1",
+      "listingId": "p-1005",
+      "status": "suggested"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "txn-1",
+      "listingId": "p-1005",
+      "clientId": "u-client",
+      "matchId": "match-1",
+      "type": "sale",
+      "finalPrice": 5200000,
+      "recordedBy": "u-admin",
+      "status": "completed"
+    }
+  ],
+  "commissions": [
+    {
+      "id": "com-1",
+      "transactionId": "txn-1",
+      "rate": 3,
+      "amount": 156000,
+      "status": "pending"
     }
   ],
   "lookups": [

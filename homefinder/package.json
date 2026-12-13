@@ -1,9 +1,10 @@
 {
-  "name": "homefinder",
+  "name": "primanest",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm run api\" \"npm run dev:nuxt\"",
+    "dev:nuxt": "nuxt dev",
     "build": "nuxt build",
     "api": "json-server --watch db.json --port 3001"
   },

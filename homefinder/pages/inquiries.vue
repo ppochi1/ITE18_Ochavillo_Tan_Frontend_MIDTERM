@@ -1,12 +1,12 @@
 <script setup>
-definePageMeta({ middleware: 'role', allowedRoles: ['client', 'agent'] })
+definePageMeta({ middleware: 'role', allowedRoles: ['client', 'admin'] })
 const auth = useAuthStore()
 const { request } = useHomeFinderApi()
 const threads = ref([])
 const selectedId = ref(null)
 const error = ref('')
 const loading = ref(true)
-useHead({ title: 'Inquiries | HomeFinder' })
+useHead({ title: 'Inquiries | PrimaNest' })
 onMounted(async () => {
   auth.init()
   await loadThreads()
@@ -15,7 +15,7 @@ async function loadThreads() {
   loading.value = true
   error.value = ''
   try {
-    const query = auth.role === 'agent' ? { agentId: auth.user.id } : { clientId: auth.user.id }
+    const query = auth.role === 'admin' ? {} : { clientId: auth.user.id }
     const [items, properties, users] = await Promise.all([
       request('/inquiries', { query }),
       request('/listings'),
@@ -23,13 +23,13 @@ async function loadThreads() {
     ])
     threads.value = items.map(thread => {
       const property = properties.find(item => String(item.id) === String(thread.listingId))
-      const otherUserId = auth.role === 'agent' ? thread.clientId : thread.agentId
+      const otherUserId = auth.role === 'admin' ? thread.clientId : thread.agentId
       const otherUser = users.find(user => String(user.id) === String(otherUserId))
       const lastMessage = thread.messages?.[thread.messages.length - 1]?.text || ''
       return {
         ...thread,
         title: property?.title || 'Property inquiry',
-        subtitle: `${otherUser?.name || 'HomeFinder member'} · ${property?.location || ''}`,
+        subtitle: `${otherUser?.name || 'PrimaNest member'} · ${property?.location || ''}`,
         lastMessage
       }
     })

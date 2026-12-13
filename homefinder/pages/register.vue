@@ -7,15 +7,13 @@ const form = reactive({
   phone: '',
   password: '',
   confirmPassword: '',
-  role: 'client',
-  licenseNumber: '',
-  agency: ''
+  role: 'client'
 })
-const errors = reactive({ name: '', email: '', phone: '', password: '', confirmPassword: '', licenseNumber: '' })
+const errors = reactive({ name: '', email: '', phone: '', password: '', confirmPassword: '' })
 const formError = ref('')
 const notice = ref('')
 const submitting = ref(false)
-useHead({ title: 'Create an account | HomeFinder' })
+useHead({ title: 'Create an account | PrimaNest' })
 onMounted(() => auth.init())
 const validate = () => {
   errors.name = form.name.trim() ? '' : 'Full name is required.'
@@ -23,7 +21,6 @@ const validate = () => {
   errors.phone = isValidPhone(form.phone) ? '' : 'Use the format 09XX XXX XXXX.'
   errors.password = !form.password ? 'Password is required.' : form.password.length < 8 ? 'Use at least 8 characters.' : ''
   errors.confirmPassword = !form.confirmPassword ? 'Please confirm your password.' : form.confirmPassword !== form.password ? 'Passwords do not match.' : ''
-  errors.licenseNumber = form.role === 'agent' ? (!form.licenseNumber.trim() ? 'Licence number is required for agents.' : !isValidLicense(form.licenseNumber) ? 'Use the format REB-00000.' : '') : ''
   return !Object.values(errors).some(Boolean)
 }
 const submit = async () => {
@@ -33,13 +30,8 @@ const submit = async () => {
   submitting.value = true
   try {
     const { confirmPassword, ...account } = form
-    const user = await auth.register({ ...account, name: account.name.trim(), email: account.email.trim(), phone: account.phone.trim() })
-    if (user.role === 'agent') {
-      notice.value = 'Your agent application was submitted. An administrator must approve your account before you can sign in.'
-      Object.assign(form, { name: '', email: '', phone: '', password: '', confirmPassword: '', role: 'client', licenseNumber: '', agency: '' })
-    } else {
-      await router.push('/')
-    }
+    await auth.register({ ...account, role: 'client', name: account.name.trim(), email: account.email.trim(), phone: account.phone.trim() })
+    await router.push('/')
   } catch (reason) {
     formError.value = reason?.data?.message || reason?.message || 'Your account could not be created. Please try again.'
   } finally {
@@ -53,7 +45,7 @@ const submit = async () => {
     <AppHeader />
     <AuthCard>
       <h1 class="auth-title">Create your account</h1>
-      <p class="auth-subtitle">Join HomeFinder to find or list a property.</p>
+      <p class="auth-subtitle">Join PrimaNest to find your next property.</p>
       <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
       <p v-if="notice" class="form-notice" role="status">{{ notice }}</p>
       <form class="auth-form" @submit.prevent="submit">
@@ -62,16 +54,7 @@ const submit = async () => {
         <Field id="register-phone" v-model="form.phone" label="Phone (optional)" type="tel" autocomplete="tel" placeholder="0917 555 0123" :error="errors.phone" />
         <Field id="register-password" v-model="form.password" label="Password" type="password" autocomplete="new-password" required hint="Use at least 8 characters." :error="errors.password" />
         <Field id="register-confirm" v-model="form.confirmPassword" label="Confirm password" type="password" autocomplete="new-password" required :error="errors.confirmPassword" />
-        <fieldset class="role-options">
-          <legend>Account type</legend>
-          <label><input v-model="form.role" type="radio" value="client"> Client</label>
-          <label><input v-model="form.role" type="radio" value="agent"> Agent</label>
-        </fieldset>
-        <template v-if="form.role === 'agent'">
-          <Field id="register-license" v-model="form.licenseNumber" label="Licence number" placeholder="REB-12345" required :error="errors.licenseNumber" />
-          <Field id="register-agency" v-model="form.agency" label="Agency (optional)" placeholder="Agency name" />
-          <p class="approval-note">Agent accounts require administrator approval before you can sign in and manage listings.</p>
-        </template>
+        <p class="approval-note">Account type: Client. Administrator accounts are created by another admin.</p>
         <Btn type="submit" :disabled="submitting">{{ submitting ? 'Creating account…' : 'Create account' }}</Btn>
       </form>
       <p class="auth-footer">Already have an account? <NuxtLink to="/sign-in">Sign in</NuxtLink></p>

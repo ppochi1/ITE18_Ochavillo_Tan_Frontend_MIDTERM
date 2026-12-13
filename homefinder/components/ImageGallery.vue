@@ -2,13 +2,17 @@
 const props = defineProps({ images: { type: Array, default: () => [] }, title: { type: String, default: 'Property' } })
 const activeIndex = ref(0)
 const imageColor = image => image?.color || 'teal'
-const visibleImages = computed(() => props.images.length ? props.images : [{ color: 'teal', primary: true }, { color: 'blue' }, { color: 'olive' }, { color: 'rose' }])
+const visibleImages = computed(() => {
+  if (props.images.some(image => image.src)) return props.images.filter(image => image.src)
+  return props.images.length ? props.images : [{ color: 'teal', primary: true }, { color: 'blue' }, { color: 'olive' }, { color: 'rose' }]
+})
 </script>
 
 <template>
   <section class="gallery" aria-label="Property photos">
     <div class="gallery__main" :class="`swatch--${imageColor(visibleImages[activeIndex])}`" role="img" :aria-label="`${title} photo ${activeIndex + 1}`">
-      <span class="gallery__illustration" aria-hidden="true"></span>
+      <img v-if="visibleImages[activeIndex]?.src" class="gallery__photo" :src="visibleImages[activeIndex].src" :alt="`${title} photo ${activeIndex + 1}`">
+      <span v-else class="gallery__illustration" aria-hidden="true"></span>
     </div>
     <div class="gallery__thumbs" aria-label="Choose a photo">
       <button
@@ -20,7 +24,7 @@ const visibleImages = computed(() => props.images.length ? props.images : [{ col
         :aria-label="`Show photo ${index + 1} of ${title}`"
         :aria-pressed="activeIndex === index"
         @click="activeIndex = index"
-      ><span class="gallery__illustration" aria-hidden="true"></span></button>
+      ><img v-if="image.src" class="gallery__photo" :src="image.src" alt=""><span v-else class="gallery__illustration" aria-hidden="true"></span></button>
     </div>
   </section>
 </template>
@@ -28,6 +32,7 @@ const visibleImages = computed(() => props.images.length ? props.images : [{ col
 <style scoped>
 .gallery { display: grid; gap: 10px; }
 .gallery__main { position: relative; display: grid; min-height: 390px; place-items: center; overflow: hidden; border-radius: var(--radius-card); }
+.gallery__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #f3f5f4; }
 .gallery__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .gallery__thumb { position: relative; height: 92px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 10px; }
 .gallery__thumb--active { border-color: var(--primary); }
