@@ -31,8 +31,9 @@ export const useAuthStore = defineStore('auth', {
     },
     async login(email, password) {
       const { request } = useHomeFinderApi()
-      const users = await request('/users', { query: { email, password } })
-      const user = users[0]
+      const user = import.meta.dev
+        ? (await request('/users', { query: { email, password } }))[0]
+        : await $fetch('/api/auth/login', { method: 'POST', body: { email, password } })
       if (!user || !['client', 'admin'].includes(user.role)) {
         throw new Error('Email or password is incorrect.')
       }
