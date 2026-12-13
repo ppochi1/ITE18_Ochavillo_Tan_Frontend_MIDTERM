@@ -476,6 +476,24 @@
       "notes": "Prefer a quiet block near the main road.",
       "status": "active",
       "adminId": "u-admin"
+    },
+    {
+      "mode": "sale",
+      "minPrice": 12222,
+      "maxPrice": 1222222,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 100,
+      "types": [
+        "House"
+      ],
+      "locations": [
+        "Ampayon, Butuan City"
+      ],
+      "notes": "huhu",
+      "clientId": "u-client",
+      "status": "active",
+      "id": "JtxqNhg"
     }
   ],
   "matches": [
@@ -537,21 +555,6 @@
       "id": "loc-ampayon",
       "kind": "location",
       "name": "Ampayon, Butuan City"
-    },
-    {
-      "id": "loc-cabadbaran",
-      "kind": "location",
-      "name": "Poblacion, Cabadbaran City"
-    },
-    {
-      "id": "loc-san-francisco",
-      "kind": "location",
-      "name": "San Francisco, Agusan del Sur"
-    },
-    {
-      "id": "loc-surigao",
-      "kind": "location",
-      "name": "Poblacion, Surigao City"
     }
   ]
 }
