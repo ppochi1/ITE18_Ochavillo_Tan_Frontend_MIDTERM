@@ -328,19 +328,19 @@
   "users": [
     {
       "id": "u-client",
-      "name": "Mia Santos",
-      "email": "client@homefinder.test",
-      "phone": "0917 555 0101",
-      "password": "Client123",
+      "name": "Demo Client",
+      "email": "client.demo@example.com",
+      "phone": "000-000-0001",
+      "password": "ClientDemo123!",
       "role": "client",
       "status": "approved"
     },
     {
       "id": "u-agent",
-      "name": "Paolo Reyes",
-      "email": "agent@homefinder.test",
-      "phone": "0928 555 0142",
-      "password": "Agent1234",
+      "name": "Demo Agent",
+      "email": "agent.demo@example.com",
+      "phone": "000-000-0002",
+      "password": "AgentDemo123!",
       "role": "agent",
       "status": "approved",
       "licenseNumber": "REB-12345",
@@ -348,18 +348,18 @@
     },
     {
       "id": "u-admin",
-      "name": "Alex Dizon",
-      "email": "admin@homefinder.test",
-      "phone": "0918 555 0183",
-      "password": "Admin1234",
+      "name": "Demo Admin",
+      "email": "admin.demo@example.com",
+      "phone": "000-000-0003",
+      "password": "AdminDemo123!",
       "role": "admin",
       "status": "approved"
     },
     {
-      "name": "Dean Mark Ochavillo",
-      "email": "deanmark.ochavillo@gmail.com",
-      "phone": "0938 316 3854",
-      "password": "deanmark123",
+      "name": "Demo Client 2",
+      "email": "client2.demo@example.com",
+      "phone": "000-000-0004",
+      "password": "ClientTwo123!",
       "role": "client",
       "licenseNumber": "",
       "agency": "dean",
@@ -367,10 +367,10 @@
       "id": "xaXJICl"
     },
     {
-      "name": "Paul Vincent Tan",
-      "email": "akoshepaul123@gmail.com",
-      "phone": "0938 316 3854",
-      "password": "paultan123",
+      "name": "Demo Client 3",
+      "email": "client3.demo@example.com",
+      "phone": "000-000-0005",
+      "password": "ClientThree123!",
       "role": "client",
       "status": "approved",
       "id": "-60Yyc3"
@@ -394,25 +394,25 @@
         {
           "id": "msg-3",
           "senderId": "u-client",
-          "text": "Could you share more details about the lease terms?",
+          "text": "Hello, I am interested in this property.",
           "createdAt": "2026-12-10T14:00:00+08:00"
         },
         {
           "id": "msg-1797060937287",
           "senderId": "u-client",
-          "text": "mao ba?",
+          "text": "Hello, I am interested in this property.",
           "createdAt": "2026-12-12T07:35:37.287Z"
         },
         {
           "id": "msg-1797060982640",
           "senderId": "u-agent",
-          "text": "aurkayyy",
+          "text": "Thanks for your interest. Let me know if you would like to schedule a viewing.",
           "createdAt": "2026-12-12T07:36:22.640Z"
         },
         {
           "id": "msg-1797134298880",
           "senderId": "u-client",
-          "text": "yess",
+          "text": "Hello, I am interested in this property.",
           "createdAt": "2026-12-13T03:58:18.880Z"
         }
       ]
@@ -427,13 +427,13 @@
         {
           "id": "msg-1797064147640",
           "senderId": "xaXJICl",
-          "text": "can i avail this property?",
+          "text": "Hello, I am interested in this property.",
           "createdAt": "2026-12-12T08:29:07.640Z"
         },
         {
           "id": "msg-1797064276186",
           "senderId": "u-agent",
-          "text": "oh yass",
+          "text": "Thanks for your interest. Let me know if you would like to schedule a viewing.",
           "createdAt": "2026-12-12T08:31:16.186Z"
         }
       ]
@@ -448,13 +448,13 @@
         {
           "id": "msg-1797143398661",
           "senderId": "-60Yyc3",
-          "text": "hello meet up toms",
+          "text": "Hello, I am interested in this property.",
           "createdAt": "2026-12-13T06:29:58.661Z"
         },
         {
           "id": "msg-1797143731803",
           "senderId": "u-admin",
-          "text": "okay po sir",
+          "text": "Hello, I am interested in this property.",
           "createdAt": "2026-12-13T06:35:31.803Z"
         }
       ]
@@ -511,7 +511,7 @@
       "locations": [
         "Ampayon, Butuan City"
       ],
-      "notes": "Prefer a quiet block near the main road.",
+      "notes": "Demo property-search preference.",
       "status": "active",
       "adminId": "u-admin"
     },
@@ -528,7 +528,7 @@
       "locations": [
         "Ampayon, Butuan City"
       ],
-      "notes": "huhu",
+      "notes": "Demo property-search preference.",
       "clientId": "u-client",
       "status": "active",
       "id": "JtxqNhg"
