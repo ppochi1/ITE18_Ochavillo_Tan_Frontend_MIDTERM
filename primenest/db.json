@@ -365,6 +365,15 @@
       "agency": "dean",
       "status": "approved",
       "id": "xaXJICl"
+    },
+    {
+      "name": "Paul Vincent Tan",
+      "email": "akoshepaul123@gmail.com",
+      "phone": "0938 316 3854",
+      "password": "paultan123",
+      "role": "client",
+      "status": "approved",
+      "id": "-60Yyc3"
     }
   ],
   "saved": [
@@ -428,6 +437,27 @@
           "createdAt": "2026-12-12T08:31:16.186Z"
         }
       ]
+    },
+    {
+      "id": "inq-1797143398661",
+      "clientId": "-60Yyc3",
+      "agentId": "u-agent",
+      "listingId": "p-1002",
+      "status": "replied",
+      "messages": [
+        {
+          "id": "msg-1797143398661",
+          "senderId": "-60Yyc3",
+          "text": "hello meet up toms",
+          "createdAt": "2026-12-13T06:29:58.661Z"
+        },
+        {
+          "id": "msg-1797143731803",
+          "senderId": "u-admin",
+          "text": "okay po sir",
+          "createdAt": "2026-12-13T06:35:31.803Z"
+        }
+      ]
     }
   ],
   "viewings": [
@@ -454,6 +484,14 @@
       "agentId": "u-agent",
       "dateTime": "2026-12-15T05:00:00.000Z",
       "status": "approved"
+    },
+    {
+      "id": "view-1797143410179",
+      "listingId": "p-1002",
+      "clientId": "-60Yyc3",
+      "agentId": "u-agent",
+      "dateTime": "2026-12-14T05:30:00.000Z",
+      "status": "pending"
     }
   ],
   "preferences": [
@@ -494,6 +532,24 @@
       "clientId": "u-client",
       "status": "active",
       "id": "JtxqNhg"
+    },
+    {
+      "mode": "sale",
+      "minPrice": 20000,
+      "maxPrice": 50000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 140,
+      "types": [
+        "Townhouse"
+      ],
+      "locations": [
+        "Ampayon, Butuan City"
+      ],
+      "notes": "",
+      "clientId": "-60Yyc3",
+      "status": "active",
+      "id": "aQHqpTh"
     }
   ],
   "matches": [

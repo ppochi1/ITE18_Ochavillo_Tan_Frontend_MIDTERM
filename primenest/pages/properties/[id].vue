@@ -71,7 +71,7 @@ const requestViewing = async dateTime => {
   <div>
     <AppHeader />
     <main class="page-shell detail-page">
-      <NuxtLink class="back-link" to="/">← Back to results</NuxtLink>
+      <NuxtLink class="back-link" to="/browse">← Back to results</NuxtLink>
       <p v-if="error" class="page-message page-message--error" role="alert">{{ error }}</p>
       <p v-else-if="loading" class="page-message" role="status">Loading property…</p>
       <template v-else-if="listing">

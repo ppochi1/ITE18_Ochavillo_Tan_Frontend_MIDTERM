@@ -7,7 +7,10 @@ const errors = reactive({ email: '', password: '' })
 const formError = ref('')
 const submitting = ref(false)
 useHead({ title: 'Sign in | PrimaNest' })
-onMounted(() => auth.init())
+onMounted(() => {
+  auth.init()
+  if (auth.user) router.replace('/browse')
+})
 const validate = () => {
   errors.email = !form.email.trim() ? 'Email is required.' : !isValidEmail(form.email) ? 'Enter a valid email address.' : ''
   errors.password = !form.password ? 'Password is required.' : ''
@@ -19,7 +22,7 @@ const submit = async () => {
   submitting.value = true
   try {
     await auth.login(form.email.trim(), form.password)
-    await router.push('/')
+    await router.push('/browse')
   } catch (reason) {
     formError.value = reason?.data?.message || reason?.message || 'Sign in failed. Check your connection and try again.'
   } finally {

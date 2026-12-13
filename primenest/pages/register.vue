@@ -31,7 +31,7 @@ const submit = async () => {
   try {
     const { confirmPassword, ...account } = form
     await auth.register({ ...account, role: 'client', name: account.name.trim(), email: account.email.trim(), phone: account.phone.trim() })
-    await router.push('/')
+    await router.push('/browse')
   } catch (reason) {
     formError.value = reason?.data?.message || reason?.message || 'Your account could not be created. Please try again.'
   } finally {

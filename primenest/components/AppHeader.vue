@@ -3,8 +3,9 @@ const auth = useAuthStore()
 const saved = useSavedStore()
 const menuOpen = ref(false)
 const route = useRoute()
+const homePath = computed(() => auth.user ? '/browse' : '/')
 const links = computed(() => {
-  const common = [{ label: 'Browse', to: '/' }]
+  const common = auth.role === 'client' || auth.role === 'admin' ? [{ label: 'Browse', to: '/browse' }] : []
   if (auth.role === 'client') return [...common, { label: 'Saved', to: '/saved', count: saved.ids.length }, { label: 'Inquiries', to: '/inquiries' }, { label: 'Viewings', to: '/viewings' }, { label: 'Preferences', to: '/preferences' }, { label: 'Transactions', to: '/transactions' }]
   if (auth.role === 'admin') return [...common, { label: 'Listings', to: '/admin/listings' }, { label: 'Inquiries', to: '/inquiries' }, { label: 'Viewings', to: '/viewings' }, { label: 'Preferences', to: '/preferences' }, { label: 'Transactions', to: '/transactions' }, { label: 'Users', to: '/admin/users' }, { label: 'Lookups', to: '/admin/lookups' }]
   return common
@@ -19,7 +20,7 @@ onMounted(() => {
 <template>
   <header class="app-header">
     <div class="app-header__inner">
-      <NuxtLink class="brand" to="/" aria-label="PrimaNest home" @click="closeMenu">
+      <NuxtLink class="brand" :to="homePath" aria-label="PrimaNest home" @click="closeMenu">
         <span>Prima</span><span class="brand__accent">Nest</span>
       </NuxtLink>
       <button
@@ -47,7 +48,7 @@ onMounted(() => {
           <NuxtLink class="user-chip" to="/profile">{{ auth.user.name }}<span class="user-chip__role">{{ auth.role }}</span></NuxtLink>
           <button class="nav__signout" type="button" @click="auth.logout()">Sign out</button>
         </template>
-        <NuxtLink v-else class="nav__signin" to="/sign-in" @click="closeMenu">Sign in</NuxtLink>
+        <NuxtLink v-else-if="route.path !== '/sign-in'" class="nav__signin" to="/sign-in" @click="closeMenu">Sign in</NuxtLink>
       </nav>
     </div>
   </header>
