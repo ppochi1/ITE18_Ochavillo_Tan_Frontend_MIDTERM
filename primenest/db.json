@@ -328,7 +328,7 @@
   "users": [
     {
       "id": "u-client",
-      "name": "Demo Client",
+      "name": "Paul Vincent",
       "email": "client.demo@example.com",
       "phone": "000-000-0001",
       "password": "ClientDemo123!",
@@ -348,7 +348,7 @@
     },
     {
       "id": "u-admin",
-      "name": "Demo Admin",
+      "name": "Dean Mark",
       "email": "admin.demo@example.com",
       "phone": "000-000-0003",
       "password": "AdminDemo123!",
