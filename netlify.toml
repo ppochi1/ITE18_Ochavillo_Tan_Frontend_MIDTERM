@@ -1,0 +1,15 @@
+# The Nuxt 3 app lives in the "homefinder" subfolder.
+[build]
+  base = "homefinder"
+  # Install the locked dependencies before building, so the build works
+  # even when dependencies haven't been installed beforehand.
+  command = "npm ci && npm run build"
+  # Relative to the base directory. Nuxt's Netlify preset writes static assets here
+  # and its server-rendering function to .netlify/functions-internal.
+  publish = "dist"
+
+[build.environment]
+  # Nuxt 3.21 / Vite 8 / Nitro 2.14 require Node ^20.19.0 || >=22.12.0
+  NODE_VERSION = "22"
+  # Always use Nuxt's Netlify output, regardless of how the build is started.
+  NITRO_PRESET = "netlify"
