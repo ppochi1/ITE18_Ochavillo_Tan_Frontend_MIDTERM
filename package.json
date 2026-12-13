@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix primenest\" \"npx json-server primenest/db.json --port 3001\""
+  },
   "devDependencies": {
     "concurrently": "^10.1.0"
   }
