@@ -3,7 +3,7 @@
 ## Deploying the demo API
 
 The Render service is defined in `render.yaml`. Create it from the repository's
-Render Blueprint; it runs the API from `primenest/db.json`. The API is intended
+Render Blueprint; it runs the API from `primanest/db.json`. The API is intended
 only for synthetic demo data: its collections support public reads and writes,
 and Render's free filesystem may reset after restarts or redeploys. Password
 fields are omitted from API responses, but this is not a production security

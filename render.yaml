@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: primenest-api
+    name: prima-nest-api
     runtime: node
     plan: free
-    rootDir: primenest
+    rootDir: primanest
     buildCommand: npm ci
     startCommand: npm run api:render
     healthCheckPath: /health

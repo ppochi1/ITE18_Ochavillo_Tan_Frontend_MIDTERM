@@ -1,6 +1,6 @@
-# The Nuxt 3 app lives in the "primenest" subfolder.
+# The Nuxt 3 app lives in the "primanest" subfolder.
 [build]
-  base = "primenest"
+  base = "primanest"
   # Install the locked dependencies before building, so the build works
   # even when dependencies haven't been installed beforehand.
   command = "npm ci && npm run build"
