@@ -9,7 +9,7 @@ const error = ref('')
 const notice = ref('')
 const imageManagerId = ref(null)
 const types = ['House', 'Condo', 'Lot', 'Apartment']
-const locations = ['Libertad, Butuan City', 'Ampayon, Butuan City', 'Poblacion, Cabadbaran City', 'San Francisco, Agusan del Sur', 'Poblacion, Surigao City']
+const locations = ['Ampayon, Butuan City']
 const colorOptions = ['teal', 'blue', 'olive', 'rose', 'indigo', 'bronze', 'green']
 const form = reactive({ title: '', type: '', location: '', mode: '', price: '', area: '', bedrooms: '', bathrooms: '' })
 useHead({ title: 'My listings | HomeFinder' })

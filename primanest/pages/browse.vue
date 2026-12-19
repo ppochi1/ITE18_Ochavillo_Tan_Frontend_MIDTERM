@@ -5,7 +5,7 @@ const filters = computed({
   get: () => listings.filters,
   set: value => listings.setFilters(value)
 })
-const locations = ['Libertad, Butuan City', 'Ampayon, Butuan City', 'Poblacion, Cabadbaran City', 'San Francisco, Agusan del Sur', 'Poblacion, Surigao City']
+const locations = ['Ampayon, Butuan City']
 
 useHead({ title: 'Find a home at Camella Prima Homes Ampayon | PrimaNest' })
 onMounted(async () => {
