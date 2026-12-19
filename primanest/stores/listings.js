@@ -1,4 +1,4 @@
-const PAGE_SIZE = 6
+const PAGE_SIZE = 9
 
 export const useListingsStore = defineStore('listings', {
   state: () => ({
