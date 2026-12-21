@@ -35,7 +35,7 @@ export const useAuthStore = defineStore('auth', {
         ? (await request('/users', { query: { email, password } }))[0]
         : await request('/auth/login', { method: 'POST', body: { email, password } })
       if (!user || !['client', 'admin'].includes(user.role)) {
-        throw new Error('Email or password is incorrect.')
+        throw new Error('Your email or password is incorrect.')
       }
       const { password: _password, ...safeUser } = user
       this.user = safeUser

@@ -1,5 +1,5 @@
 <script setup>
-definePageMeta({ middleware: 'browse-auth' })
+
 const listings = useListingsStore()
 const filters = computed({
   get: () => listings.filters,

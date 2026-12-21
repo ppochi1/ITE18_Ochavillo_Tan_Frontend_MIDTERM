@@ -19,7 +19,7 @@ const validate = () => {
   errors.name = form.name.trim() ? '' : 'Full name is required.'
   errors.email = !form.email.trim() ? 'Email is required.' : !isValidEmail(form.email) ? 'Enter a valid email address.' : ''
   errors.phone = isValidPhone(form.phone) ? '' : 'Use the format 09XX XXX XXXX.'
-  errors.password = !form.password ? 'Password is required.' : form.password.length < 8 ? 'Use at least 8 characters.' : ''
+  errors.password = !form.password ? 'Password is required.' : form.password.length < 10 ? 'Use at least 8 characters.' : ''
   errors.confirmPassword = !form.confirmPassword ? 'Please confirm your password.' : form.confirmPassword !== form.password ? 'Passwords do not match.' : ''
   return !Object.values(errors).some(Boolean)
 }
