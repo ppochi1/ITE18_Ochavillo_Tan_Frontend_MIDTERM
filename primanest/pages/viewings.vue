@@ -32,14 +32,14 @@ const cancelViewing = async viewing => {
   } catch (reason) {
     error.value = reason?.data?.message || 'This viewing could not be cancelled.'
   }
-  const decideViewing = async (viewing, status) => {
-    try {
-      await request(`/viewings/${encodeURIComponent(viewing.id)}`, { method: 'PATCH', body: { status } })
-      viewing.status = status
-      notice.value = `Viewing request ${status}.`
-    } catch (reason) {
-      error.value = reason?.data?.message || 'The viewing request could not be updated.'
-    }
+}
+const decideViewing = async (viewing, status) => {
+  try {
+    await request(`/viewings/${encodeURIComponent(viewing.id)}`, { method: 'PATCH', body: { status } })
+    viewing.status = status
+    notice.value = `Viewing request ${status}.`
+  } catch (reason) {
+    error.value = reason?.data?.message || 'The viewing request could not be updated.'
   }
 }
 const formatDate = value => new Date(value).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })
